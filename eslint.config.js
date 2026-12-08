@@ -2,6 +2,7 @@ import { defineConfig } from "eslint/config"
 import js from "@eslint/js"
 import tseslint from "typescript-eslint"
 import sortClassMembers from "eslint-plugin-sort-class-members"
+import jest from "eslint-plugin-jest"
 
 export default defineConfig([
   {
@@ -43,6 +44,15 @@ export default defineConfig([
           ]
         }
       ]
+    }
+  },
+  {
+    files: ["tests/**/*.ts"],
+    plugins: {
+      jest
+    },
+    rules: {
+      "jest/no-conditional-in-test": "error"
     }
   },
   {

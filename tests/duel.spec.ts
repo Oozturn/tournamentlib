@@ -984,10 +984,12 @@ describe("Duel phase scoring and progression", () => {
         { b: L, r: 1, m: 1, p1: "4", p2: "3", sc1: 3, sc2: 1 },
         { b: L, r: 2, m: 1, p1: "2", p2: "4", sc1: 3, sc2: 1 }
       ]
-      test.each([false, true])("Double elimination along the bracket (extended finals: %s)", (extended) => {
+      // Grand final 2 adds one match to every opponent still in the bracket
+      test.each([
+        [false, 0],
+        [true, 1]
+      ])("Double elimination along the bracket (extended finals: %s)", (extended, gf2) => {
         const duel = newDuel(4, { elimination: "double", enableExtendedFinals: extended })
-        // Grand final 2 adds one match to every opponent still in the bracket
-        const gf2 = extended ? 1 : 0
         // Everyone in WB R1: WB R1, WB R2, GF1
         expect(remaining(duel)).toStrictEqual({ "1": 3 + gf2, "2": 3 + gf2, "3": 3 + gf2, "4": 3 + gf2 })
         // 1 and 2 in WB R2 (WB R2, GF1), 3 and 4 in LB R1 (LB R1, LB R2, GF1)
