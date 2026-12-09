@@ -2,7 +2,6 @@ import { Match, MatchId, newStats, OpponentId, PhaseBase, PhaseSettings, SetId, 
 import { F, matchId, P } from "./helpers.mutation"
 
 const SETTINGS: PhaseSettings = {
-  type: "duel",
   invertedScoring: false,
   nbMatchSets: [1],
   allMatchesSameSetsNumber: true,
@@ -40,7 +39,7 @@ class TestPhase extends PhaseBase {
   private readonly specs: MatchSpec[]
 
   constructor(specs: MatchSpec[] = []) {
-    super("duel", F)
+    super(F)
     this.specs = specs
   }
 
@@ -114,7 +113,6 @@ describe("init", () => {
     })
     nbMatchSets.push(4)
     expect(p.settings).toStrictEqual({
-      type: "duel",
       invertedScoring: false,
       nbMatchSets: [2, 3],
       allMatchesSameSetsNumber: true,
@@ -152,7 +150,6 @@ describe("init", () => {
   })
 
   test.each<[string, Partial<PhaseSettings>]>([
-    ["an unknown type", { type: "x" as PhaseSettings["type"] }],
     ["no nbMatchSets", { nbMatchSets: [] }],
     ["a non-integer nbMatchSets", { nbMatchSets: [1, 1.5] }],
     ["a nbMatchSets of 0", { nbMatchSets: [1, 0] }],

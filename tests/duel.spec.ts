@@ -6,7 +6,6 @@
   newOpponents,
   newStats,
   OpponentId,
-  PHASE_TYPES,
   PhaseBracket,
   Stats,
   TournamentPhase
@@ -37,7 +36,6 @@ function createPlayers(nb: number): OpponentId[] {
 }
 
 const duelBaseSettings: DuelSettings = {
-  type: "duel",
   invertedScoring: false,
   enableExtendedFinals: false,
   allMatchesSameSetsNumber: true,
@@ -140,7 +138,6 @@ describe("Duel phase structure and graph", () => {
 
   describe("Phase common settings validation", () => {
     test("Accepted values are exported", () => {
-      expect(PHASE_TYPES).toEqual(["duel", "ffa", "roundrobin"])
       expect(MATCH_WIN_RULES).toEqual(["bestOfN", "sumOfSets"])
     })
     test("Empty nbMatchSets", () =>
@@ -171,11 +168,6 @@ describe("Duel phase structure and graph", () => {
     })
     test("Positive integers in nbMatchSets", () => {
       expect(() => newDuel(2, { nbMatchSets: [1, 3, 5] })).not.toThrow()
-    })
-    test("Invalid type", () => {
-      expect(() => newDuel(2, { type: "invalid" } as unknown as DuelSettings)).toThrow(
-        "validateSettings: type must be one of duel, ffa, roundrobin."
-      )
     })
     test("Invalid matchWinRule", () => {
       expect(() => newDuel(2, { ...duelBaseSettings, matchWinRule: "invalid" } as unknown as DuelSettings)).toThrow(

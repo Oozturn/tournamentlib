@@ -1,4 +1,4 @@
-import {
+﻿import {
   compatibleIds,
   deepCopyMatch,
   deepCopyOpponents,
@@ -7,12 +7,11 @@ import {
   newStats,
   sameResults
 } from "./tools"
-import { MATCH_WIN_RULES, PHASE_TYPES } from "./types"
+import { MATCH_WIN_RULES } from "./types"
 import type {
   Opponent,
   OpponentId,
   PhaseSettings,
-  PhaseType,
   Match,
   Result,
   SetId,
@@ -23,7 +22,6 @@ import type {
 } from "./types"
 
 export interface Phase {
-  readonly type: PhaseType
   readonly settings: PhaseSettings
 
   /**
@@ -57,7 +55,7 @@ export interface Phase {
    * Toggles the forfeit status of an opponent, then re-progresses the phase so that
    * matches, and therefore the results read afterwards, reflect the new forfeit state.
    * A match resolved by a forfeit carries the score `"FF"` for each opponent who forfeited, and no score for the other
-   * opponents. This is the only way to write `"FF"`. How a forfeit resolves a match depends on the phase type.
+   * opponents. This is the only way to write `"FF"`. How a forfeit resolves a match depends on the format.
    */
   toggleForfeit(opponentId: OpponentId): void
 
@@ -76,7 +74,6 @@ export interface Phase {
 }
 
 export abstract class PhaseBase implements Phase {
-  readonly type: PhaseType
   settings!: PhaseSettings
   readonly tournamentPhase: TournamentPhase
   private initialized: boolean = false
@@ -88,21 +85,20 @@ export abstract class PhaseBase implements Phase {
 
   protected matchIndex: Map<matchIdString, Match> = new Map()
 
-  constructor(type: PhaseType, tournamentPhase: TournamentPhase) {
-    this.type = type
+  constructor(tournamentPhase: TournamentPhase) {
     this.tournamentPhase = tournamentPhase
   }
 
   /**
    * This method is called in init() of the subclasses to generate the matches for the phase.
-   * It is up to the subclass to implement the logic for generating matches, as it depends on the phase type.
+   * It is up to the subclass to implement the logic for generating matches, as it depends on the format.
    * After generating matches, the subclass should call indexMatches() to ensure the match index is up to date.
    */
   protected abstract generateMatches(): void
 
   /**
    * This method is called after a score is set, and should progress the tournament if needed.
-   * It is up to the subclass to implement the logic for progressing the tournament, as it depends on the phase type.
+   * It is up to the subclass to implement the logic for progressing the tournament, as it depends on the format.
    */
   protected abstract progress(): void
 
@@ -241,9 +237,6 @@ export abstract class PhaseBase implements Phase {
   }
 
   protected validateSettings(settings: PhaseSettings, _opponentIds: OpponentId[]): void {
-    if (!PHASE_TYPES.includes(settings.type)) {
-      throw new Error(`validateSettings: type must be one of ${PHASE_TYPES.join(", ")}.`)
-    }
     if (settings.nbMatchSets.length === 0) {
       throw new Error(`validateSettings: nbMatchSets must not be empty.`)
     }

@@ -20,7 +20,6 @@ function isNumericScores(scores: MatchSet["scores"]): scores is Record<OpponentI
 }
 
 export interface DuelSettings extends PhaseSettings {
-  type: "duel"
   elimination: "single" | "double"
   enableExtendedFinals: boolean
   nbLBMatchSets?: number[]
@@ -34,7 +33,7 @@ export class DuelPhase extends PhaseBase {
   protected childrenMatches: Map<matchIdString, Record<"right" | "down", { matchId: MatchId; index: number } | null>>
 
   constructor(tournamentPhase: TournamentPhase) {
-    super("duel", tournamentPhase)
+    super(tournamentPhase)
     this.parentMatches = new Map()
     this.childrenMatches = new Map()
   }

@@ -67,15 +67,11 @@ export interface Match {
 // Phase
 /////////////////////////////////////////////
 
-export const PHASE_TYPES = ["duel", "ffa", "roundrobin"] as const
-export type PhaseType = (typeof PHASE_TYPES)[number]
-
 export const MATCH_WIN_RULES = ["bestOfN", "sumOfSets"] as const
 export type MatchWinRule = (typeof MATCH_WIN_RULES)[number]
 
 /**
  * Phase settings, used to configure the phase.
- * - type: Phase type (one of PHASE_TYPES)
  * - invertedScoring: Whether the scoring is inverted. Default false
  * - nbMatchSets: Required. Number of sets per round, as positive integers. Values line up from the end: the last value
  *   is the final round, and earlier rounds without a value default to 1. With allMatchesSameSetsNumber, every round
@@ -84,7 +80,6 @@ export type MatchWinRule = (typeof MATCH_WIN_RULES)[number]
  * - matchWinRule: Required. Rule to determine the winner of a match (one of MATCH_WIN_RULES)
  */
 export interface PhaseSettings {
-  type: PhaseType
   invertedScoring: boolean
   nbMatchSets: number[]
   allMatchesSameSetsNumber: boolean
