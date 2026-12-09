@@ -2,7 +2,6 @@ import { DuelPhase, DuelSettings, Match, PhaseBracket, SetId } from "../src"
 import { F, L, W } from "./helpers.mutation"
 
 const base: DuelSettings = {
-  type: "duel",
   invertedScoring: false,
   enableExtendedFinals: false,
   allMatchesSameSetsNumber: true,
